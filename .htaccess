@@ -1,0 +1,11 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /project_cv/
+
+    # Jangan lakukan rewrite jika file atau folder fisik benar-benar ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Arahkan semua URL lainnya ke router.php
+    RewriteRule ^(.*)$ router.php?route=$1 [L,QSA]
+</IfModule>
